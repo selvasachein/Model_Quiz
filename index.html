@@ -110,92 +110,209 @@ unit1:[
 {q:"Which database command creates tables?",o:["makemigrations","migrate","createsuperuser","flush"],a:1}
 ],
 unit2:[
-{q:"Borders can’t be applied on",o:[" th "," td "," tr "," thead "],a:2},
-{q:"Cellspacing is used to create space between",o:["cells","rows","cols","cell margin"],a:0},
-{q:"Right align cell content",o:["valign","align=right","right align","none"],a:1},
-{q:"colspan can be added to",o:[" hr "," table "," td "," tr "],a:2},
-{q:"Combining cells is called",o:["merging","spanning","combining","none"],a:1},
-{q:"Table title tag",o:[" caption "," thead "," th "," tr "],a:0},
-{q:"Heading tag",o:[" td "," tr "," thead "," th "],a:3},
-{q:"td stands for",o:["Table Data","Table Definition","Table Design","None"],a:0},
-{q:"rowspan can be added to",o:[" hr "," table "," td "," tr "],a:2},
-{q:"Background color attribute",o:["background","bgtable","color","bgcolor"],a:3},
-{q:"Common attributes of img and table",o:["src,height","height,width","border,src","none"],a:1},
-{q:"Left align cell",o:["valign","align=left","left align","left"],a:1},
-{q:"Vertical alignment attribute",o:["align","valign","halign","format"],a:1},
-{q:"Table background image attribute",o:["bgcolor","background","frame","rules"],a:1},
-{q:"Row tag",o:[" th "," td "," tr "," tt "],a:2},
-{q:"Table attribute",o:["src","cellpadding","link","bold"],a:1},
-{q:"Not table attribute",o:["border","background","bgcolor","src"],a:3},
-{q:"Table tags",o:["thead,body,tr","table,head,tfoot","table,tr,td","table,tr,tt"],a:2},
-{q:"Invalid align option",o:["justify","right","left","center"],a:0},
-{q:"Column tag",o:["colspan","td","tr","table"],a:1}
+{q:"Borders can’t be applied on ____________", o:[" th "," td "," tr "," thead "], answer:2},
+{q:"Cellspacing is used to create space between different _________ in a table.", o:["cells","rows","cols","cell and content margin"], answer:0},
+{q:"Choose the correct HTML code to right align the content inside a table cell.", o:[" td valign='right' "," td align='right' "," td right='align' ","None"], answer:1},
+{q:"colspan can be added to which tag?", o:[" hr "," table "," td "," tr "], answer:2},
+{q:"Combining two or more cells in a table is called", o:["merging","spanning","combining","None"], answer:1},
+{q:"For adding table title we use", o:[" caption "," thead "," th "," tr "], answer:0},
+{q:"For heading we can use", o:[" td "," tr "," thead "," th "], answer:3},
+{q:"In the  td  tag, td stands for", o:["Table Data","Table Definition","Table Design","None"], answer:0},
+{q:"rowspan can be added to which tag?", o:[" hr "," table "," td "," tr "], answer:2},
+{q:"Attribute used to specify background color of a table", o:["background","bgtable","color","bgcolor"], answer:3},
+{q:"Common attributes of  img  and  table ", o:["src & height","height & width","border & src","None"], answer:1},
+{q:"Correct HTML code to left align table cell content", o:[" td valign='left' "," td align='left' "," td left align "," td left "], answer:1},
+{q:"Attribute used to align data vertically in a cell", o:["align","valign","halign","format"], answer:1},
+{q:"Attribute used to set background image of a table", o:["bgcolor","background","frame","rules"], answer:1},
+{q:"HTML tag used to add a row in a table", o:[" th "," td "," tr "," tt "], answer:2},
+{q:"Which is an attribute of  table  tag?", o:["src","cellpadding","link","bold"], answer:1},
+{q:"Which is NOT an attribute of  table  tag?", o:["border","background","bgcolor","src"], answer:3},
+{q:"Which tags belong to table?", o:[" thead , body , tr "," table , head , tfoot "," table , tr , td "," table , tr , tt "], answer:2},
+{q:"Which is not an option for aligning data in table?", o:["justify","right","left","center"], answer:0},
+{q:"Which tag is used to add columns in a table?", o:[" colspan "," td "," tr "," table "], answer:1}
 ],
 unit3:[
-{q:"Center horizontally in CSS",o:["text-align","align","margin:auto","horizontal"],a:2},
-{q:"Horizontal menu",o:["list-style","inline","float:left","direction"],a:2},
-{q:"Hover effect",o:["a:hover","hover:a","a:active","active"],a:0},
-{q:"Inline style",o:["style","css","style attribute","inline"],a:2},
-{q:"External CSS",o:["style","link","css","script"],a:1},
-{q:"ID selector",o:["#header",".header","header","*header"],a:0},
-{q:"Box model",o:["margin,border,padding,content","width,height","float,clear","padding,float"],a:0},
-{q:"HTML full form",o:["Hyper Text Markup Language","High Text","Hyper Transfer","Hyperlink"],a:0},
-{q:"Hyperlink tag",o:[" link "," a "," href "," url "],a:1},
-{q:"Ordered list",o:[" ol "," ul "," li "," list "],a:0},
-{q:"box-sizing purpose",o:["adjust content","background","shadow","include border"],a:3},
-{q:"Margin purpose",o:["outside space","color","line space","width"],a:0},
-{q:"div purpose",o:["section","link","inline","js"],a:0},
-{q:"meta tag",o:["menu","bg","metadata","heading"],a:2},
-{q:"Shadow property",o:["shadow","box-shadow","text-shadow","element"],a:1},
-{q:"Font style property",o:["font-family","font-weight","font-style","text-style"],a:2},
-{q:"Line spacing",o:["line-height","letter","word","text"],a:0},
-{q:"Table tag",o:[" table "," tr "," td "," th "],a:0},
-{q:"Background color",o:["color","background-color","text","bgcolor"],a:1},
-{q:"Font color property",o:["text-color","font-color","color","font-style"],a:2}
+{q:"How can you center an element horizontally in CSS?",
+  o:["text-align: center;","align: center;","margin: auto;","horizontal-align: center;"], answer:2},
+
+{q:"How can you make a list item display as a horizontal navigation menu in CSS?",
+  o:["list-style: horizontal;","display: inline;","float: left;","text-direction: horizontal;"], answer:2},
+
+{q:"How do you apply a hover effect to a link in CSS?",
+  o:["a:hover { }","hover: a { }","a:active { }","active: a { }"], answer:0},
+
+{q:"How do you define an inline style in HTML?",
+  o:[" style "," css ","style","css"], answer:2},
+
+{q:"How do you link an external CSS file to HTML?",
+  o:[" style ... /style "," link rel='stylesheet' href='styles.css' "," css ... /css "," script src='styles.css'  /script "], answer:1},
+
+{q:"How do you select an element with ID 'header' in CSS?",
+  o:["#header",".header","header","header"], answer:0},
+
+{q:"In CSS, what does the box model consist of?",
+  o:["Margin, Border, Padding, Content","Width, Height, Depth","Float, Clear, Position","Padding, Margin, Float"], answer:0},
+
+{q:"What does HTML stand for?",
+  o:["Hyper Text Markup Language","High-Level Text Modeling Language","Hyperlink Text Markup","Hyper Transfer Markup"], answer:0},
+
+{q:"Which HTML tag is used to create a hyperlink?",
+  o:[" link "," a "," href "," url "], answer:1},
+
+{q:"Which HTML tag is used to create an ordered list?",
+  o:[" ol "," ul "," li "," list "], answer:0},
+
+{q:"Purpose of CSS box-sizing property?",
+  o:["Adjusts content size","Sets background size","Defines shadow","Includes padding & border in width/height"], answer:3},
+
+{q:"Purpose of CSS margin property?",
+  o:["Adds space outside border","Sets background color","Controls line spacing","Defines width"], answer:0},
+
+{q:"Purpose of HTML  div  element?",
+  o:["Defines a section","Represents hyperlink","Inline display","Declares JS variable"], answer:0},
+
+{q:"Purpose of HTML  meta  tag?",
+  o:["Navigation menu","Background color","Metadata","Section heading"], answer:2},
+
+{q:"CSS property used to add shadow?",
+  o:["shadow","box-shadow","text-shadow","element-shadow"], answer:1},
+
+{q:"CSS property to change font style?",
+  o:["font-family","font-weight","font-style","text-style"], answer:2},
+
+{q:"CSS property for spacing between lines?",
+  o:["line-height","letter-spacing","word-spacing","text-spacing"], answer:0},
+
+{q:"HTML tag for creating a table?",
+  o:[" table "," tr "," td "," th "], answer:0},
+
+{q:"CSS property to set background color?",
+  o:["color","background-color","text-color","bgcolor"], answer:1},
+
+{q:"CSS property used to center text?",
+  o:["align","text-align","margin","float"], answer:1}
 ],
 unit4:[
-{q:"Background color span",o:["bg","highlight","span bg","color"],a:2},
-{q:"Center element",o:["text-align","align","margin:auto","center"],a:2},
-{q:"Responsive design",o:["media","viewport","flex","responsive"],a:0},
-{q:"Opacity",o:["opacity","transparent","alpha","filter"],a:0},
-{q:"First child selector",o:[":first",":first-child","first","class"],a:1},
-{q:"Hover links",o:["a:hover","link:hover","a.hover","hover"],a:0},
-{q:"Class selector",o:["#",".","$","@"],a:1},
-{q:"Pseudo class",o:["#"," .","$","@"],a:1},
-{q:"Border property",o:["padding","bg","border","font"],a:2},
-{q:"display:none",o:["show","padding","font","hide"],a:3},
-{q:"float",o:["align","position","space","font"],a:1},
-{q:"padding",o:["space outside","inside border","lines","font"],a:1},
-{q:"position",o:["spacing","align","location","font"],a:2},
-{q:"text-align",o:["line space","align text","padding","font"],a:1},
-{q:"background-image",o:["color","image","line","font"],a:1},
-{q:"box-sizing",o:["text","display","content size","layout"],a:2},
-{q:"overflow",o:["align","content behavior","spacing","font"],a:1},
-{q:"z-index",o:["spacing","align","stack order","font"],a:2},
-{q:"Font color",o:["text","font","color","style"],a:2},
-{q:"Line spacing",o:["line-height","text","line","spacing"],a:0}
+{q:"How can you apply a background color to specific text?",
+  o:[" bg "," highlight "," span style='background-color:...' "," color "], answer:2},
+
+{q:"How can you center an element horizontally in CSS?",
+  o:["text-align:center","align:center","margin:auto","center:true"], answer:2},
+
+{q:"How can you create a responsive design in CSS?",
+  o:["Using media property","Using viewport property","Using flexbox property","Using responsive property"], answer:0},
+
+{q:"How can you set opacity in CSS?",
+  o:["opacity:0-1","transparency:0-100","alpha:0-255","filter:alpha"], answer:0},
+
+{q:"Style only the first child element?",
+  o:[":first",":first-child","first-child",".first-child"], answer:1},
+
+{q:"Apply hover style to all links?",
+  o:["a:hover","link:hover","a.hover","hover:a"], answer:0},
+
+{q:"Create a class selector in CSS?",
+  o:["#classname",".classname","$classname","@classname"], answer:1},
+
+{q:"Create a pseudo-class in CSS?",
+  o:["#pseudo-class",".pseudo-class","$pseudo-class","@pseudo-class"], answer:1},
+
+{q:"What does border property control?",
+  o:["Adds padding","Sets background","Defines border width/style/color","Changes font"], answer:2},
+
+{q:"What does display:none do?",
+  o:["Makes visible","Adds padding","Changes font","Hides element"], answer:3},
+
+{q:"What does float property do?",
+  o:["Aligns text","Positions left or right","Adds spacing","Changes font"], answer:1},
+
+{q:"What does padding control?",
+  o:["Space between elements","Space between border & content","Line spacing","Font size"], answer:1},
+
+{q:"What does position property do?",
+  o:["Controls spacing","Sets text alignment","Defines position of element","Font size"], answer:2},
+
+{q:"What does text-align control?",
+  o:["Line spacing","Text alignment","Border spacing","Font size"], answer:1},
+
+{q:"Purpose of background-image?",
+  o:["Background color","Background image","Line spacing","Font size"], answer:1},
+
+{q:"Purpose of box-sizing?",
+  o:["Text box size","Display mode","Content area size","Layout"], answer:2},
+
+{q:"Purpose of overflow?",
+  o:["Text alignment","Content overflow behavior","Spacing","Font size"], answer:1},
+
+{q:"Purpose of z-index?",
+  o:["Spacing","Text alignment","Stacking order","Font size"], answer:2},
+
+{q:"CSS property to change font color?",
+  o:["text-color","font-color","color","font-style"], answer:2},
+
+{q:"Property for line spacing?",
+  o:["line-height","text-spacing","line-spacing","text-line"], answer:0}
 ],
 unit5:[
-{q:"Shadow in Figma",o:["Blur","Drop Shadow","Opacity","Inner"],a:1},
-{q:"Maintain proportion",o:["Auto Layout","Lock ratio","Resize","Manual"],a:1},
-{q:"Grid layout",o:["Grid tool","Image","Guides","Spacing"],a:0},
-{q:"Resize proportionally",o:["Shift","Resize","Manual","None"],a:0},
-{q:"Share design",o:["PDF","Export","Link","Email"],a:2},
-{q:"Gradient fill",o:["Fill dropdown","Palette","Effects","None"],a:0},
-{q:"Create component",o:["Right click","Drag","Ctrl+C","Menu"],a:1},
-{q:"Create mask",o:["Group & mask","Effect","Clip","Drag"],a:0},
-{q:"New frame",o:["Right click","Ctrl+N","F key","Insert"],a:0},
-{q:"Organize layers",o:["Folders","Colors","Rename","All"],a:3},
-{q:"Slice tool",o:["Cut","Export","Mirror","Pattern"],a:1},
-{q:"Auto Layout",o:["Resize content","Colors","Responsive","Styles"],a:0},
-{q:"Constraints",o:["Lock","Resize behavior","Text only","Visibility"],a:1},
-{q:"Design systems",o:["Consistency","Comments","Import","Code"],a:0},
-{q:"Interactions panel",o:["Animations","GIF","Docs","Sound"],a:0},
-{q:"Prototype mode",o:["Export","Interactive","Animate","Spec"],a:1},
-{q:"Team library",o:["Share","Collaborate","Assets","Export"],a:2},
-{q:"Device preview",o:["Responsive","Auto","Export","Preview"],a:3},
-{q:"Vector tool",o:["Brush","Pen","Pencil","Shape"],a:1},
-{q:"Auto layout benefit",o:["Resize","Color","Responsive","Export"],a:0}
+{q:"How can you add a shadow to an element in Figma?",
+  o:["Use Blur effect","Apply Drop Shadow","Change opacity","Use Inner Shadow"], answer:1},
+
+{q:"How can a component maintain proportions when resized?",
+  o:["Auto Layout","Lock aspect ratio","Resize Constraints","Resize manually"], answer:1},
+
+{q:"How can you create a grid layout in Figma?",
+  o:["Grid tool","Background image","Guidelines","Layer spacing"], answer:0},
+
+{q:"Resize multiple layers proportionally?",
+  o:["Hold Shift","Resize Constraints","Manual size","Not possible"], answer:0},
+
+{q:"Share a Figma design for collaboration?",
+  o:["Export PDF","Export button","Share public link","Email file"], answer:2},
+
+{q:"Apply gradient fill in Figma?",
+  o:["Fill → Gradient","Drag gradient","Effects panel","No gradient"], answer:0},
+
+{q:"Create a component in Figma?",
+  o:["Right-click create","Drag to Components panel","Ctrl+C","Components menu"], answer:1},
+
+{q:"Create a mask in Figma?",
+  o:["Group → Create Mask","Mask effect","Clip content","Drag layers"], answer:0},
+
+{q:"Create a new frame in Figma?",
+  o:["Right-click New Frame","Ctrl+N","Select + F","Insert menu"], answer:0},
+
+{q:"Organize layers in Figma?",
+  o:["Folders","Colors","Rename","All"], answer:3},
+
+{q:"Purpose of Slice tool?",
+  o:["Cut layers","Export areas","Mirror image","Apply pattern"], answer:1},
+
+{q:"Purpose of Auto Layout?",
+  o:["Auto resize","Color schemes","Responsive screens","Styles"], answer:0},
+
+{q:"Purpose of Constraints feature?",
+  o:["Lock layers","Resize behavior","Text only","Visibility"], answer:1},
+
+{q:"Purpose of Design Systems?",
+  o:["Consistency","Comments","Import assets","Generate code"], answer:0},
+
+{q:"Purpose of Interactions panel?",
+  o:["Add animations","Export GIF","Docs","Sound"], answer:0},
+
+{q:"Purpose of Prototype mode?",
+  o:["Export","Interactive prototype","Animations","Specs"], answer:1},
+
+{q:"Purpose of Team Library?",
+  o:["Share files","Collaborate","Reusable assets","Export"], answer:2},
+
+{q:"View design on different devices?",
+  o:["Responsive Design","Auto Layout","Export","Device Preview"], answer:3},
+
+{q:"Tool for vector paths?",
+  o:["Brush","Pen","Pencil","Shape"], answer:1},
+
+{q:"Figma tool for shapes?",
+  o:["Brush","Pen","Pencil","Shape"], answer:3}
 ]
 };
 
