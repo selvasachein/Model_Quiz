@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Random Quiz Generator</title>
+<style>
+body{
+    margin:0;
+    padding:0;
+    font-family:Segoe UI,Arial;
+    background:linear-gradient(135deg,#1e3c72,#2a5298);
+    color:#fff;
+}
+.container{
+    max-width:900px;
+    margin:30px auto;
+    background:#ffffff;
+    color:#000;
+    padding:25px;
+    border-radius:12px;
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+}
+h1{
+    text-align:center;
+    color:#2a5298;
+}
+.question{
+    margin:20px 0;
+    padding:15px;
+    border-left:6px solid #2a5298;
+    background:#f4f7ff;
+    border-radius:8px;
+}
+.options label{
+    display:block;
+    padding:8px;
+    cursor:pointer;
+}
+button{
+    display:block;
+    margin:25px auto;
+    padding:12px 30px;
+    border:none;
+    background:#2a5298;
+    color:#fff;
+    font-size:16px;
+    border-radius:8px;
+    cursor:pointer;
+}
+button:disabled{
+    background:gray;
+    cursor:not-allowed;
+}
+#result{
+    text-align:center;
+    font-size:20px;
+    margin-top:20px;
+}
+#time{
+    text-align:center;
+    font-weight:bold;
+    animation:blink 1s infinite alternate;
+}
+@keyframes blink{
+    0%{color:#ff0000}
+    50%{color:#008000}
+    100%{color:#0000ff}
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+<h1>Random Quiz</h1>
+<div id="quiz"></div>
+<button id="submitBtn">Submit</button>
+<div id="result"></div>
+<div id="time"></div>
+</div>
+
+<script>
+if(localStorage.getItem("quizSubmitted")){
+    document.getElementById("quiz").innerHTML="<h3 style='text-align:center;color:red'>Attempt already submitted</h3>";
+    document.getElementById("submitBtn").disabled=true;
+    document.getElementById("result").innerText=localStorage.getItem("score");
+    document.getElementById("time").innerText=localStorage.getItem("time");
+}
+
+const units={
+unit1:[
+{q:"Django follows which architecture?",o:["MVC","MVT","MVVM","MVP"],a:1},
+{q:"Which command creates a Django project?",o:["django-admin startproject","django start","django-admin run","startdjango"],a:0},
+{q:"Which file manages URL routing?",o:["views.py","models.py","urls.py","settings.py"],a:2},
+{q:"Which database is default in Django?",o:["MySQL","PostgreSQL","SQLite","Oracle"],a:2},
+{q:"Which template language is used by Django?",o:["Jinja","Blade","DTL","Twig"],a:2},
+{q:"Which file contains installed apps?",o:["views.py","settings.py","apps.py","models.py"],a:1},
+{q:"Which ORM does Django use?",o:["Hibernate","ActiveRecord","Django ORM","SQLAlchemy"],a:2},
+{q:"Which command runs server?",o:["runserver","startserver","serverrun","django run"],a:0},
+{q:"Which file handles admin panel?",o:["admin.py","views.py","urls.py","models.py"],a:0},
+{q:"Which HTTP method is used for form submission?",o:["GET","POST","PUT","DELETE"],a:1},
+{q:"What does MTV stand for?",o:["Model Template View","Main Template View","Model Table View","Model Template Variable"],a:0},
+{q:"Which command creates app?",o:["startapp","createapp","django app","newapp"],a:0},
+{q:"Which file defines database models?",o:["models.py","views.py","admin.py","urls.py"],a:0},
+{q:"Which decorator allows login?",o:["@login_required","@login","@auth","@secure"],a:0},
+{q:"Which file handles migrations?",o:["migrations","models","views","admin"],a:0},
+{q:"Which Django tag loads static files?",o:["{% static %}","{% load static %}","{% include static %}","{% add static %}"],a:1},
+{q:"Which command applies migrations?",o:["makemigrate","migrate","syncdb","apply"],a:1},
+{q:"Which setting enables debug?",o:["DEBUG","TEST","MODE","DEV"],a:0},
+{q:"Which file stores secret key?",o:["urls.py","settings.py","admin.py","views.py"],a:1},
+{q:"Which database command creates tables?",o:["makemigrations","migrate","createsuperuser","flush"],a:1}
+],
+unit2:[
+{q:"Borders can’t be applied on",o:[" th "," td "," tr "," thead "],a:2},
+{q:"Cellspacing is used to create space between",o:["cells","rows","cols","cell margin"],a:0},
+{q:"Right align cell content",o:["valign","align=right","right align","none"],a:1},
+{q:"colspan can be added to",o:[" hr "," table "," td "," tr "],a:2},
+{q:"Combining cells is called",o:["merging","spanning","combining","none"],a:1},
+{q:"Table title tag",o:[" caption "," thead "," th "," tr "],a:0},
+{q:"Heading tag",o:[" td "," tr "," thead "," th "],a:3},
+{q:"td stands for",o:["Table Data","Table Definition","Table Design","None"],a:0},
+{q:"rowspan can be added to",o:[" hr "," table "," td "," tr "],a:2},
+{q:"Background color attribute",o:["background","bgtable","color","bgcolor"],a:3},
+{q:"Common attributes of img and table",o:["src,height","height,width","border,src","none"],a:1},
+{q:"Left align cell",o:["valign","align=left","left align","left"],a:1},
+{q:"Vertical alignment attribute",o:["align","valign","halign","format"],a:1},
+{q:"Table background image attribute",o:["bgcolor","background","frame","rules"],a:1},
+{q:"Row tag",o:[" th "," td "," tr "," tt "],a:2},
+{q:"Table attribute",o:["src","cellpadding","link","bold"],a:1},
+{q:"Not table attribute",o:["border","background","bgcolor","src"],a:3},
+{q:"Table tags",o:["thead,body,tr","table,head,tfoot","table,tr,td","table,tr,tt"],a:2},
+{q:"Invalid align option",o:["justify","right","left","center"],a:0},
+{q:"Column tag",o:["colspan","td","tr","table"],a:1}
+],
+unit3:[
+{q:"Center horizontally in CSS",o:["text-align","align","margin:auto","horizontal"],a:2},
+{q:"Horizontal menu",o:["list-style","inline","float:left","direction"],a:2},
+{q:"Hover effect",o:["a:hover","hover:a","a:active","active"],a:0},
+{q:"Inline style",o:["style","css","style attribute","inline"],a:2},
+{q:"External CSS",o:["style","link","css","script"],a:1},
+{q:"ID selector",o:["#header",".header","header","*header"],a:0},
+{q:"Box model",o:["margin,border,padding,content","width,height","float,clear","padding,float"],a:0},
+{q:"HTML full form",o:["Hyper Text Markup Language","High Text","Hyper Transfer","Hyperlink"],a:0},
+{q:"Hyperlink tag",o:[" link "," a "," href "," url "],a:1},
+{q:"Ordered list",o:[" ol "," ul "," li "," list "],a:0},
+{q:"box-sizing purpose",o:["adjust content","background","shadow","include border"],a:3},
+{q:"Margin purpose",o:["outside space","color","line space","width"],a:0},
+{q:"div purpose",o:["section","link","inline","js"],a:0},
+{q:"meta tag",o:["menu","bg","metadata","heading"],a:2},
+{q:"Shadow property",o:["shadow","box-shadow","text-shadow","element"],a:1},
+{q:"Font style property",o:["font-family","font-weight","font-style","text-style"],a:2},
+{q:"Line spacing",o:["line-height","letter","word","text"],a:0},
+{q:"Table tag",o:[" table "," tr "," td "," th "],a:0},
+{q:"Background color",o:["color","background-color","text","bgcolor"],a:1},
+{q:"Font color property",o:["text-color","font-color","color","font-style"],a:2}
+],
+unit4:[
+{q:"Background color span",o:["bg","highlight","span bg","color"],a:2},
+{q:"Center element",o:["text-align","align","margin:auto","center"],a:2},
+{q:"Responsive design",o:["media","viewport","flex","responsive"],a:0},
+{q:"Opacity",o:["opacity","transparent","alpha","filter"],a:0},
+{q:"First child selector",o:[":first",":first-child","first","class"],a:1},
+{q:"Hover links",o:["a:hover","link:hover","a.hover","hover"],a:0},
+{q:"Class selector",o:["#",".","$","@"],a:1},
+{q:"Pseudo class",o:["#"," .","$","@"],a:1},
+{q:"Border property",o:["padding","bg","border","font"],a:2},
+{q:"display:none",o:["show","padding","font","hide"],a:3},
+{q:"float",o:["align","position","space","font"],a:1},
+{q:"padding",o:["space outside","inside border","lines","font"],a:1},
+{q:"position",o:["spacing","align","location","font"],a:2},
+{q:"text-align",o:["line space","align text","padding","font"],a:1},
+{q:"background-image",o:["color","image","line","font"],a:1},
+{q:"box-sizing",o:["text","display","content size","layout"],a:2},
+{q:"overflow",o:["align","content behavior","spacing","font"],a:1},
+{q:"z-index",o:["spacing","align","stack order","font"],a:2},
+{q:"Font color",o:["text","font","color","style"],a:2},
+{q:"Line spacing",o:["line-height","text","line","spacing"],a:0}
+],
+unit5:[
+{q:"Shadow in Figma",o:["Blur","Drop Shadow","Opacity","Inner"],a:1},
+{q:"Maintain proportion",o:["Auto Layout","Lock ratio","Resize","Manual"],a:1},
+{q:"Grid layout",o:["Grid tool","Image","Guides","Spacing"],a:0},
+{q:"Resize proportionally",o:["Shift","Resize","Manual","None"],a:0},
+{q:"Share design",o:["PDF","Export","Link","Email"],a:2},
+{q:"Gradient fill",o:["Fill dropdown","Palette","Effects","None"],a:0},
+{q:"Create component",o:["Right click","Drag","Ctrl+C","Menu"],a:1},
+{q:"Create mask",o:["Group & mask","Effect","Clip","Drag"],a:0},
+{q:"New frame",o:["Right click","Ctrl+N","F key","Insert"],a:0},
+{q:"Organize layers",o:["Folders","Colors","Rename","All"],a:3},
+{q:"Slice tool",o:["Cut","Export","Mirror","Pattern"],a:1},
+{q:"Auto Layout",o:["Resize content","Colors","Responsive","Styles"],a:0},
+{q:"Constraints",o:["Lock","Resize behavior","Text only","Visibility"],a:1},
+{q:"Design systems",o:["Consistency","Comments","Import","Code"],a:0},
+{q:"Interactions panel",o:["Animations","GIF","Docs","Sound"],a:0},
+{q:"Prototype mode",o:["Export","Interactive","Animate","Spec"],a:1},
+{q:"Team library",o:["Share","Collaborate","Assets","Export"],a:2},
+{q:"Device preview",o:["Responsive","Auto","Export","Preview"],a:3},
+{q:"Vector tool",o:["Brush","Pen","Pencil","Shape"],a:1},
+{q:"Auto layout benefit",o:["Resize","Color","Responsive","Export"],a:0}
+]
+};
+
+function pickTwo(arr){
+    return arr.sort(()=>0.5-Math.random()).slice(0,2);
+}
+
+let selected=[
+...pickTwo(units.unit1),
+...pickTwo(units.unit2),
+...pickTwo(units.unit3),
+...pickTwo(units.unit4),
+...pickTwo(units.unit5)
+];
+
+const quizDiv=document.getElementById("quiz");
+
+selected.forEach((q,i)=>{
+    quizDiv.innerHTML+=`
+    <div class="question">
+    <p>${i+1}. ${q.q}</p>
+    <div class="options">
+    ${q.o.map((opt,idx)=>`
+    <label><input type="radio" name="q${i}" value="${idx}"> ${opt}</label>
+    `).join("")}
+    </div>
+    </div>`;
+});
+
+document.getElementById("submitBtn").onclick=function(){
+    let score=0;
+    selected.forEach((q,i)=>{
+        let ans=document.querySelector(`input[name="q${i}"]:checked`);
+        if(ans && Number(ans.value)===q.a) score++;
+    });
+    let time=new Date().toLocaleString();
+    document.getElementById("result").innerText="Score: "+score+"/10";
+    document.getElementById("time").innerText="Submitted on: "+time;
+    localStorage.setItem("quizSubmitted","yes");
+    localStorage.setItem("score","Score: "+score+"/10");
+    localStorage.setItem("time","Submitted on: "+time);
+    document.getElementById("submitBtn").disabled=true;
+    document.querySelectorAll("input").forEach(i=>i.disabled=true);
+}
+</script>
+
+</body>
+</html>
